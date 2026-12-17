@@ -14,10 +14,8 @@ public class AttendanceController {
     private final AttendanceService service;
     public AttendanceController(AttendanceService service) { this.service = service; }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
-    public Attendance mark(@Valid @RequestBody Attendance a) 
-    { return service.mark(a); }
-    @GetMapping public List<Attendance> all()
-    { return service.all(); }
+    public Attendance mark(@Valid @RequestBody Attendance a) { return service.mark(a); }
+    @GetMapping public List<Attendance> all() { return service.all(); }
     @GetMapping("/employee/{employeeId}") public List<Attendance> byEmployee(@PathVariable Long employeeId) { return service.byEmployee(employeeId); }
     @GetMapping("/date/{date}") public List<Attendance> byDate(@PathVariable @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) LocalDate date) { return service.byDate(date); }
 }
